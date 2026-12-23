@@ -1,0 +1,125 @@
+{
+  "model_name": "Calibrated Logistic Regression (Recall-Focused)",
+  "model_version": "1.0.0",
+  "dataset": "Pima Indians Diabetes (Public NIDDK/UCI Benchmark, n=768)",
+  "trained_at": "2026-12-22T08:38:19.210126+00:00",
+  "samples_total": 768,
+  "samples_train": 614,
+  "samples_test": 154,
+  "positive_rate": 0.349,
+  "zero_values_replaced_with_nan": {
+    "Glucose": 5,
+    "BloodPressure": 35,
+    "SkinThickness": 227,
+    "Insulin": 374,
+    "BMI": 11
+  },
+  "feature_columns": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "feature_medians_full": {
+    "Pregnancies": 3.0,
+    "Glucose": 117.0,
+    "BloodPressure": 72.0,
+    "SkinThickness": 29.0,
+    "Insulin": 125.0,
+    "BMI": 32.3,
+    "DiabetesPedigreeFunction": 0.3725,
+    "Age": 29.0
+  },
+  "train_medians": {
+    "Pregnancies": 3.0,
+    "Glucose": 117.0,
+    "BloodPressure": 72.0,
+    "SkinThickness": 29.0,
+    "Insulin": 125.0,
+    "BMI": 32.4,
+    "DiabetesPedigreeFunction": 0.3825,
+    "Age": 29.0
+  },
+  "train_means": {
+    "Pregnancies": 3.8192,
+    "Glucose": 121.671,
+    "BloodPressure": 72.1401,
+    "SkinThickness": 29.0423,
+    "Insulin": 137.7052,
+    "BMI": 32.4482,
+    "DiabetesPedigreeFunction": 0.4774,
+    "Age": 33.3664
+  },
+  "train_scales": {
+    "Pregnancies": 3.3114,
+    "Glucose": 29.9794,
+    "BloodPressure": 12.2651,
+    "SkinThickness": 8.8846,
+    "Insulin": 78.7006,
+    "BMI": 6.8186,
+    "DiabetesPedigreeFunction": 0.33,
+    "Age": 11.8238
+  },
+  "standardized_coefficients": {
+    "Pregnancies": 0.3655,
+    "Glucose": 1.1614,
+    "BloodPressure": -0.01,
+    "SkinThickness": 0.0209,
+    "Insulin": -0.0357,
+    "BMI": 0.6937,
+    "DiabetesPedigreeFunction": 0.2834,
+    "Age": 0.187
+  },
+  "roc_auc": 0.812,
+  "brier_score": 0.173,
+  "thresholds": {
+    "low_medium": 0.2148,
+    "medium_high": 0.316,
+    "method": "Derived strictly from 5-fold stratified out-of-fold probabilities on the training split (no test-set leakage): low_medium maximizes threshold while keeping recall >= 90%; medium_high maximizes Youden's J among thresholds with recall >= 70%."
+  },
+  "test_metrics_default_0_50": {
+    "threshold": 0.5,
+    "precision": 0.6,
+    "recall": 0.5,
+    "f1_score": 0.5455,
+    "confusion_matrix": {
+      "tn": 82,
+      "fp": 18,
+      "fn": 27,
+      "tp": 27
+    }
+  },
+  "test_metrics_low_medium_cutoff": {
+    "threshold": 0.2148,
+    "precision": 0.5455,
+    "recall": 0.8889,
+    "f1_score": 0.6761,
+    "confusion_matrix": {
+      "tn": 60,
+      "fp": 40,
+      "fn": 6,
+      "tp": 48
+    }
+  },
+  "test_metrics_medium_high_cutoff": {
+    "threshold": 0.316,
+    "precision": 0.5915,
+    "recall": 0.7778,
+    "f1_score": 0.672,
+    "confusion_matrix": {
+      "tn": 71,
+      "fp": 29,
+      "fn": 12,
+      "tp": 42
+    }
+  },
+  "limitations": [
+    "Trained on the public Pima Indians Diabetes cohort (adult females of Pima heritage); probabilities are educational screening estimates and may not generalize identically to all demographics without local clinical validation.",
+    "User-intake fields not present in the Pima cohort (HbA1c, physical activity, symptoms) are surfaced as qualitative clinical context rather than forced into model weights.",
+    "Missing Pima-specific measurements (skin thickness, serum insulin, pregnancies when not applicable) are imputed using the training-set medians."
+  ]
+}
